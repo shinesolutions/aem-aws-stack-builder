@@ -1,46 +1,28 @@
+# Dependabot raises security updates only: routine version updates are
+# handled by Renovate. open-pull-requests-limit: 0 turns off version updates
+# without affecting security updates, which are grouped into one pull request
+# per ecosystem.
 version: 2
 
 updates:
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "daily"
+    open-pull-requests-limit: 0
     groups:
-      pip-production-dependencies:
-        dependency-type: "production"
-        update-types:
-          - "minor"
-          - "patch"
-      pip-development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "docker"
-    directories:
-      - "/.github/actions/ci-action"
-      - "/.github/actions/publish-action"
-      - "/.github/actions/release-major-action"
-      - "/.github/actions/release-minor-action"
-      - "/.github/actions/release-patch-action"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    groups:
-      docker:
-        update-types:
-          - "minor"
-          - "patch"
+      pip-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "daily"
+    open-pull-requests-limit: 0
     groups:
-      github-actions:
-        update-types:
-          - "minor"
-          - "patch"
+      github-actions-security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
