@@ -1,19 +1,17 @@
 ---
 name: Release Patch
 on: [workflow_dispatch]
+permissions:
+  contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
-      - uses: actions/checkout@50fbc622fc4ef5163becd7fab6573eac35f8462e  # v1.2.0
-      - uses: docker/login-action@dd4fa0671be5250ee6f50aedf4cb05514abda2c7  # v1.14.1
+      - uses: cliffano/release-action@9d5f00f28fb1de18207654d57594ae1f543caa27  # v2.3.0
         with:
-          registry: ghcr.io
-          username: shinesolutions
-          password: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}
-      - uses: ./.github/actions/release-patch-action
-      - uses: ad-m/github-push-action@master
-        with:
-          tags: true
+          release_type: 'patch'
+          release_branch: 'release/${{ github.run_id }}'
+          create_pull_request: 'true'
           github_token: ${{ secrets.SHINEOPENSOURCE_GITHUB_TOKEN }}
-          branch: ${{ github.ref }}
+          git_user_email: shineworks@shinesolutions.com
+          git_user_name: Shine Works
